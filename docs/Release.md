@@ -6,6 +6,8 @@
 4. The test workflow on the new PR may not start on its own — GitHub can hold it pending approval (you will see **"1 workflow awaiting approval"** on the PR or the Actions tab). If so, open it and click **Approve and run** so the tests can run.
 5. Verify the tests have finished. There should be bottles output as artifacts from the tests - these are used in the following step.
 
-   > **Note:** The `bottle do` block (the `root_url` and `sha256` lines) in the PR will still reference the previous release and **is not updated by this PR**. Those values are regenerated from the freshly built bottles when you add the `pr-pull` label in the next step.
+   > **Note:** The `bottle do` block (the `root_url` and `sha256` lines) in the PR will still reference the previous release and **is not updated by this PR**. Those values are regenerated from the freshly built bottles when you run the `brew pr-pull` workflow in the next step.
 
-6. Add the `pr-pull` label to the PR. This will run some final tests and merge the PR if successful.
+6. Navigate to the [`brew pr-pull` workflow](https://github.com/Mirantis/homebrew-tap/actions/workflows/publish.yml), and manually run it from the `main` branch with the PR number as an input (i.e. `126`). You can also enter the head commit SHA of the PR, so that the workflow fails if the PR has changed since it was reviewed. The workflow uploads the bottles, pushes the updated formulae to `main` and deletes the PR branch.
+
+   > **Note:** Do not merge the PR with the **Merge** button. That skips the bottle upload and leaves the formulae pointing to the bottles of the previous release.
