@@ -17,10 +17,10 @@ class Mkectl < Formula
   end
 
   bottle do
-    root_url "https://github.com/Mirantis/homebrew-tap/releases/download/mkectl-4.2.2"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8662a627d40675b9a8de44865cedfa366ead5eaa0955404e6caffce1ce1c06e9"
-    sha256 cellar: :any_skip_relocation, sequoia:       "2ea56d77a89e136ededb80e98426c6e50c1e6189834a8ee40b579d0d939b961d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "9869ac7ee80f446fabbac3588389c15c859b18d87bec42100295b027ce91488d"
+    root_url "https://github.com/Mirantis/homebrew-tap/releases/download/mkectl-4.2.3"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "90a3e790e73350f600f1bf55ef0124282b4c0a0f23885d6723c8524ccd570588"
+    sha256 cellar: :any_skip_relocation, sequoia:       "b1786048bbb1bf4168cc7cd8e63b827a73f4b2b5994fe6c8f23712a6105960e7"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "0a87e64413a5d50c846d915843b36d728f1f22c64ec20c1fc9ddaef4669cae55"
   end
 
   def install
